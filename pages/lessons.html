@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Lições - Inglês</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <nav style="display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <div style="font-weight: bold; font-size: 1.2rem; color: #FFCA1A;">English App</div>
+        <div>
+            <span id="nome-usuario" style="margin-right: 15px; font-weight: 500;">Carregando...</span>
+            <button id="btn-sair" style="background: #ff4d4d; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">Sair</button>
+        </div>
+    </nav>
+
+    <main style="max-width: 1000px; margin: 40px auto; padding: 0 20px;">
+        <div id="plano-recuperado"></div>
+        <div id="lista-aulas"></div>
+    </main>
+
+    <script type="module" src="../js/lessons-logic.js"></script>
+</body>
+</html>

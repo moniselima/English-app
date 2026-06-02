@@ -1,0 +1,739 @@
+/* Estilo geral da página */
+body { font-family: sans-serif; text-align: center; padding: 20px; }
+
+/* Formatação comum para as caixas de seção */
+#tela-inicial, #quiz-container, #conteudo-principal {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+/* Botão de iniciar */
+#btn-iniciar {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    background-color: hsl(54, 100%, 81%);
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+/* Estilo de cada botão de opção do quiz */
+.opcao-btn {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 15px;
+    cursor: pointer;
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.opcao-btn:hover { background: #e0e0e0; } /* Efeito ao passar o mouse */
+
+/* Adicione isso ao seu CSS para garantir que a lista de resultados fique bonita */
+#conteudo-principal ul {
+    text-align: left;
+    display: inline-block;
+    margin-top: 20px;
+}
+
+#conteudo-principal li {
+    margin-bottom: 10px;
+}
+/* Importação de fonte moderna e amigável */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+
+:root {
+    --primary-yellow: #FFCA1A;
+    --light-yellow: #FFF099;
+    --medium-yellow: #FFE880;
+    --accent-yellow: #FFD94D; /* Ajustado para o código hexadecimal correto */
+    --white: #FFFFFF;
+    --gray-text: #777777;
+    --dark-text: #4B4B4B;
+    --border-width: 2px;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--dark-text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- Layout de Containers --- */
+#tela-inicial, #quiz-container, #conteudo-principal, #conteudo-licoes {
+    width: 90%;
+    max-width: 600px;
+    margin-top: 50px;
+    text-align: center;
+    padding: 20px;
+}
+
+/* --- Estilo Duolingo: Títulos --- */
+h1, h2 {
+    color: var(--dark-text);
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+/* --- Botões Estilo "Bubble" (Efeito 3D do Duolingo) --- */
+button, .opcao-btn {
+    background-color: var(--primary-yellow);
+    border: none;
+    border-bottom: 4px solid var(--accent-yellow);
+    border-radius: 15px;
+    color: var(--dark-text);
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 12px 25px;
+    transition: all 0.1s;
+    text-transform: uppercase;
+    margin: 10px;
+}
+
+button:hover, .opcao-btn:hover {
+    filter: brightness(1.05);
+    transform: translateY(-2px);
+}
+
+button:active, .opcao-btn:active {
+    transform: translateY(2px);
+    border-bottom-width: 0;
+    margin-bottom: 14px; /* Compensa a perda da borda */
+}
+
+/* --- Quiz e Opções --- */
+#pergunta-box {
+    background: var(--light-yellow);
+    border: 2px solid var(--medium-yellow);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 20px;
+}
+
+#opcoes {
+    display: grid;
+    gap: 10px;
+}
+
+/* Estilização específica para as opções do quiz que o JS injeta */
+.opcao-btn {
+    width: 100%;
+    background: white;
+    border: 2px solid #e5e5e5;
+    border-bottom: 4px solid #e5e5e5;
+    text-transform: none;
+}
+
+.opcao-btn:hover {
+    background-color: var(--light-yellow);
+    border-color: var(--medium-yellow);
+}
+
+/* --- Barra de Progresso --- */
+/* Como o HTML não tem a barra, você pode pedir para seu colega 
+   adicionar <div id="barra-progresso"></div> no topo do quiz */
+#barra-progresso {
+    width: 100%;
+    height: 16px;
+    background-color: #E5E5E5;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    overflow: hidden;
+    position: relative;
+}
+
+#barra-progresso::after {
+    content: "";
+    display: block;
+    width: 40%; /* O JS deve controlar isso via style.width */
+    height: 100%;
+    background-color: var(--primary-yellow);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* --- Navbar (Página de Lições) --- */
+nav {
+    width: 100%;
+    border-bottom: 2px solid #E5E5E5;
+    background-color: white !important; /* Sobrescrevendo o inline */
+    display: flex;
+    align-items: center;
+    height: 70px;
+}
+
+#nome-usuario {
+    font-weight: 900;
+    color: var(--primary-yellow);
+}
+
+#btn-sair {
+    background-color: #ff4b4b; /* Vermelho para sair */
+    border-bottom-color: #d33131;
+    color: white;
+    font-size: 14px;
+    padding: 8px 15px;
+}
+
+/* --- Card de Plano Recuperado --- */
+#plano-recuperado {
+    background: white;
+    border: 2px solid var(--medium-yellow);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 8px 0px var(--light-yellow);
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 480px) {
+    h1 { font-size: 24px; }
+    #tela-inicial, #quiz-container { width: 95%; margin-top: 20px; }
+}
+/* --- CONFIGURAÇÕES GERAIS --- */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+
+:root {
+    --primary-yellow: #FFCA1A;
+    --light-yellow: #FFF099;
+    --medium-yellow: #FFE880;
+    --accent-yellow: #FFD94D;
+    --white: #FFFFFF;
+    --bg-gray: #F7F7F7;
+    --dark-text: #4B4B4B;
+    --correct-green: #58CC02;
+    --incorrect-red: #EA2B2B;
+}
+
+body {
+    background-color: var(--bg-gray);
+    font-family: 'Nunito', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- TELA INICIAL (HERO SECTION) --- */
+#tela-inicial {
+    animation: fadeIn 0.5s ease-in-out;
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    border: 2px solid #E5E5E5;
+}
+
+#tela-inicial h1 {
+    color: var(--primary-yellow);
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    -webkit-text-stroke: 1px var(--dark-text);
+}
+
+/* --- BARRA DE PROGRESSO DUOLINGO STYLE --- */
+#barra-progresso {
+    width: 100%;
+    max-width: 500px;
+    height: 16px;
+    background-color: #E5E5E5;
+    border-radius: 20px;
+    margin: 20px auto;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Esta parte é animada pelo progresso do aluno */
+#barra-progresso::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 60%; /* O JavaScript vai mudar essa porcentagem */
+    background: linear-gradient(to bottom, var(--medium-yellow), var(--primary-yellow));
+    border-radius: 20px;
+    transition: width 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* --- CONTAINER DO QUIZ --- */
+#quiz-container {
+    background: white;
+    border-radius: 25px;
+    padding: 30px;
+    width: 100%;
+    max-width: 550px;
+    border: 2px solid #E5E5E5;
+    box-shadow: 0 12px 0px #E5E5E5; /* Sombra sólida estilo Duolingo */
+}
+
+#pergunta {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--dark-text);
+    margin-bottom: 25px;
+}
+
+/* --- BOTÕES DE OPÇÃO (INTERATIVOS) --- */
+#opcoes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.opcao-btn {
+    background: white !important;
+    border: 2px solid #E5E5E5 !important;
+    border-bottom: 4px solid #E5E5E5 !important;
+    border-radius: 15px;
+    padding: 15px 20px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark-text);
+    text-align: left;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.opcao-btn:hover {
+    background-color: var(--light-yellow) !important;
+    border-color: var(--medium-yellow) !important;
+    border-bottom-color: var(--accent-yellow) !important;
+}
+
+/* Classe que o seu colega pode adicionar via JS se a resposta estiver certa */
+.correta {
+    background-color: #D7FFB7 !important;
+    border-color: var(--correct-green) !important;
+    color: #189900 !important;
+}
+
+/* --- BOTÕES DE AÇÃO PRINCIPAL --- */
+#btn-iniciar, #btn-login, #btn-sair {
+    background-color: var(--primary-yellow);
+    color: var(--dark-text);
+    border: none;
+    border-bottom: 5px solid #E5A500;
+    border-radius: 15px;
+    padding: 15px 40px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.1s;
+}
+
+#btn-iniciar:active, #btn-login:active {
+    transform: translateY(4px);
+    border-bottom-width: 0;
+}
+
+/* --- NAVBAR DAS LIÇÕES --- */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: white !important;
+    border-bottom: 2px solid #E5E5E5;
+    z-index: 1000;
+}
+
+#nome-usuario {
+    color: var(--primary-yellow);
+    font-weight: 900;
+}
+
+/* --- ANIMAÇÕES --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 600px) {
+    #quiz-container {
+        width: 90%;
+        padding: 20px;
+    }
+    
+    #pergunta { font-size: 20px; }
+}
+/* --- CONFIGURAÇÕES DE LAYOUT PROFISSIONAL --- */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap');
+
+:root {
+    --primary-yellow: #FFCA1A;
+    --light-yellow: #FFF099;
+    --medium-yellow: #FFE880;
+    --accent-yellow: #FFD94D;
+    --white: #FFFFFF;
+    --bg-gray: #F0F2F5;
+    --dark-text: #3C3C3C;
+    --google-blue: #4285F4;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+body {
+    background-color: var(--bg-gray);
+    font-family: 'Nunito', sans-serif;
+    color: var(--dark-text);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- CENTRALIZAÇÃO DOS CONTAINERS --- */
+#tela-inicial, #quiz-container, #conteudo-principal, #conteudo-licoes {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 40px;
+    margin: 80px 20px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 10px 25px var(--shadow-color);
+    text-align: center;
+    border: 2px solid #E5E5E5;
+    animation: slideUp 0.4s ease-out;
+}
+
+/* --- ESTILIZAÇÃO DA SEÇÃO DE FINALIDADE/OBJETIVOS --- */
+/* (Caso você adicione opções de "Trabalho", "Viagem", etc no HTML) */
+.objetivo-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.card-objetivo {
+    border: 2px solid #E5E5E5;
+    border-radius: 15px;
+    padding: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.card-objetivo:hover {
+    background-color: var(--light-yellow);
+    border-color: var(--primary-yellow);
+}
+
+/* --- BOTÃO GOOGLE (PROFISSIONAL) --- */
+#btn-login {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--white) !important;
+    color: #757575 !important;
+    border: 1px solid #dadce0 !important;
+    border-bottom: 3px solid #dadce0 !important;
+    font-family: 'Roboto', arial, sans-serif;
+    font-weight: 500;
+    padding: 12px 24px !important;
+    text-transform: none !important;
+    width: 100%;
+    margin-top: 20px;
+}
+
+#btn-login::before {
+    content: '';
+    width: 18px;
+    height: 18px;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg') no-repeat center;
+    background-size: contain;
+}
+
+#btn-login:hover {
+    background-color: #f8f9fa !important;
+    border-color: #d2d2d2 !important;
+}
+
+/* --- BARRA DE PROGRESSO "AMARELINHA" --- */
+#barra-progresso {
+    background-color: #E5E5E5;
+    height: 14px;
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+/* Simulação da parte preenchida */
+#barra-progresso::after {
+    content: '';
+    display: block;
+    height: 100%;
+    width: 35%; /* O JS controlará isso */
+    background: linear-gradient(90deg, var(--medium-yellow), var(--primary-yellow));
+    border-radius: 10px;
+    transition: width 0.6s cubic-bezier(0.47, 1.64, 0.41, 0.8);
+}
+
+/* --- BOTÕES TIPO DUOLINGO --- */
+#btn-iniciar, .opcao-btn {
+    width: 100%;
+    background-color: var(--primary-yellow);
+    border: none;
+    border-bottom: 5px solid #E5A500;
+    color: #4B4B4B;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: 800;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.1s;
+    margin-bottom: 10px;
+}
+
+#btn-iniciar:active {
+    border-bottom: 0;
+    transform: translateY(5px);
+}
+
+/* --- NAVBAR PROFISSIONAL --- */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 65px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 20px;
+    box-shadow: 0 2px 10px var(--shadow-color);
+    z-index: 100;
+}
+
+#nome-usuario {
+    font-weight: 800;
+    color: var(--primary-yellow);
+    font-size: 1.1rem;
+}
+
+#btn-sair {
+    background: #FF4B4B;
+    border: none;
+    border-bottom: 4px solid #D33131;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+/* --- ANIMAÇÃO DE ENTRADA --- */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 600px) {
+    #tela-inicial, #quiz-container, #conteudo-principal {
+        margin: 40px 15px;
+        padding: 25px;
+    }
+}
+/* Container da Trilha - Agora Horizontal */
+.trilha-container {
+    display: flex;
+    flex-direction: row; /* Alinha em linha */
+    align-items: center;
+    padding: 60px 20px;
+    gap: 40px;
+    overflow-x: auto; /* Permite rolar para o lado se houver muitas aulas */
+    min-height: 250px;
+    scrollbar-width: thin; /* Deixa a barra de rolagem mais discreta */
+}
+
+/* O círculo da lição */
+.unidade-aula {
+    position: relative;
+    flex: 0 0 75px; /* Impede que o círculo amasse */
+    width: 75px;
+    height: 75px;
+    background-color: #58cc02;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #46a302;
+    transition: all 0.2s;
+    border: none;
+    font-size: 1.8rem;
+}
+
+/* Efeito de Estrelas Alternadas (Cima e Baixo) */
+.unidade-aula:nth-child(even) {
+    transform: translateY(-40px); /* Joga as pares para cima */
+}
+
+.unidade-aula:nth-child(odd) {
+    transform: translateY(40px); /* Joga as ímpares para baixo */
+}
+
+/* Ajuste do clique para não quebrar o transform anterior */
+.unidade-aula:active {
+    filter: brightness(1.1);
+}
+
+/* Estrelinha decorativa */
+.unidade-aula::after {
+    content: "⭐";
+    position: absolute;
+    top: -12px;
+    right: -5px;
+    font-size: 1.1rem;
+    background: white;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.legenda-aula {
+    position: absolute;
+    bottom: -35px;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #4b4b4b;
+}
+/* Container da Estrela Pixelada */
+.pixel-star {
+    width: 60px;
+    height: 60px;
+    background-color: #FFD94D; /* Amarelo Estrela */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Efeito de borda pixelada (degraus) */
+    box-shadow: 
+        0 -4px 0 0 #FFD94D, 0 4px 0 0 #FFD94D, 
+        -4px 0 0 0 #FFD94D, 4px 0 0 0 #FFD94D,
+        0 8px 0 0 #E5A500; /* Sombra de baixo pixel */
+}
+
+/* Ícone dentro da estrela */
+.pixel-icon {
+    font-size: 1.5rem;
+    z-index: 2;
+}
+
+/* Ajuste no botão original para remover o círculo verde e deixar só a estrela */
+.unidade-aula {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+/* Zigue-zague (Pula pra cima e pra baixo) */
+.unidade-aula:nth-child(even) {
+    transform: translateY(-30px);
+}
+
+.unidade-aula:nth-child(odd) {
+    transform: translateY(30px);
+}
+
+/* Efeito de clique */
+.unidade-aula:active {
+    transform: scale(0.9) translateY(var(--tw-translate-y));
+}
+
+/* Remove a estrelinha antiga do ::after se ainda existir */
+.unidade-aula::after {
+    display: none !important;
+}
+
+/* O Botão Estrela */
+.unidade-aula-pixel {
+    width: 80px;
+    height: 80px;
+    background-color: #FFD94D !important; /* Seu amarelo */
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: transform 0.2s, filter 0.2s;
+    box-shadow: 0 6px 0 #E5A500; /* Sombra 3D */
+    margin: 10px;
+}
+
+.unidade-aula-pixel:hover {
+    filter: brightness(1.1);
+    transform: scale(1.1) translateY(-5px);
+}
+
+.unidade-aula-pixel:active {
+    transform: scale(0.9);
+}
+
+/* Ícone dentro da estrela */
+.star-icon {
+    font-size: 1.5rem;
+    pointer-events: none;
+}
+
+/* Zigue-zague da trilha */
+.trilha-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 50px 20px;
+}
+
+.unidade-aula-pixel:nth-child(even) { margin-top: -40px; }
+.unidade-aula-pixel:nth-child(odd) { margin-top: 40px; }
+
+/* Layout estilo Duolingo para os Exercícios */
+#quiz-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#pergunta-box {
+    background: white;
+    border: 2px solid #e5e5e5;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+}

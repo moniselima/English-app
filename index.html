@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Site de Inglês</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    
+        const firebaseConfig = {
+            apiKey: "AIzaSyCsSj2jMqhVEI1NASnWpdOMcm9BPQcsgqQ",
+            authDomain: "englishwebsite-a31a8.firebaseapp.com",
+            projectId: "englishwebsite-a31a8",
+            storageBucket: "englishwebsite-a31a8.firebasestorage.app",
+            messagingSenderId: "923882420007",
+            appId: "1:923882420007:web:31c72110d6a8947ed5db02"
+        };
+    
+        const app = initializeApp(firebaseConfig);
+        
+        window.auth = getAuth(app);
+        window.db = getFirestore(app);
+        window.doc = doc;
+        window.setDoc = setDoc;
+        window.provider = new GoogleAuthProvider();
+        window.signInWithPopup = signInWithPopup;
+    
+        onAuthStateChanged(window.auth, (user) => {
+            if (user) {
+                window.location.href = "pages/lessons.html"; 
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <main class="hero-container" id="tela-inicial">
+        <div class="hero-image">
+            <i class="fa-solid fa-graduation-cap"></i> </div>
+
+        <div class="hero-content">
+            <h1>A maneira divertida e eficaz de aprender inglês!</h1>
+            
+            <div class="btn-group">
+                <button id="btn-iniciar" class="btn btn-primary">
+                    <i class="fa-solid fa-play"></i> 
+                    Começar
+                </button>
+
+                <button id="btn-login-home" class="btn btn-secondary">
+                    <i class="fa-solid fa-user"></i>
+                    Já tenho uma conta
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <div id="quiz-container" class="container-central" style="display: none;">
+        <div id="pergunta-box">
+            <h2 id="pergunta">Carregando...</h2>
+            <div id="opcoes"></div>
+            <button id="btn-voltar" class="btn-mini">⬅ Voltar</button>
+        </div>
+    </div>
+
+    <div id="conteudo-principal" class="container-central" style="display: none;">
+        <h1>Seu Plano Personalizado!</h1>
+        <div id="plano-recuperado"></div> 
+        <button id="btn-login" class="btn btn-primary">Salvar e Acessar Lições</button>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
