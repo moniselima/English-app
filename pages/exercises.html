@@ -8,12 +8,41 @@
 </head>
 <body>
 
-    <main id="container-exercicios" style="width: 100%; display: flex; justify-content: center; align-items: center; min-height: 80vh;">
+    <main id="container-exercicios" style="width: 100%; display: flex; justify-content: center; align-items: center; height: calc(100vh - 70px); margin-top: 70px; overflow: hidden;">
         <div style="text-align: center; font-family: sans-serif; color: #777;">
             <p>Carregando exercícios da lição...</p>
         </div>
     </main>
 
-    <script type="module" src="/js/lesson-logic.js"></script>
+    <div id="modal-info-exercicio" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-badge">Prepare-se!</span>
+            </div>
+            <h2 id="modal-titulo-unidade">Carregando Unidade...</h2>
+            <p id="modal-nivel-unidade">Nível</p>
+            
+            <button id="btn-comecar-exercicio" class="btn btn-primary">Começar Exercício</button>
+        </div>
+    </div>
+
+    <script src="../js/database.js"></script>
+    <script type="module" src="../js/lessons-logic.js"></script>
+    
+    <script>
+        // Quando a página carregar, exibe o pop-up
+        document.addEventListener("DOMContentLoaded", () => {
+            const modal = document.getElementById('modal-info-exercicio');
+            const btnComecar = document.getElementById('btn-comecar-exercicio');
+            
+            // Exibe o modal
+            modal.classList.add('active');
+            
+            // Fecha o modal ao clicar no botão começar
+            btnComecar.addEventListener('click', () => {
+                modal.classList.remove('active');
+            });
+        });
+    </script>
 </body>
 </html>

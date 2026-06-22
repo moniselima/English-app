@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
+    <link rel="icon" type="image/jpeg" href="../assets/images/favicon.jpg">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meu Site de Inglês</title>
@@ -30,50 +31,52 @@
         window.setDoc = setDoc;
         window.provider = new GoogleAuthProvider();
         window.signInWithPopup = signInWithPopup;
-    
-        onAuthStateChanged(window.auth, (user) => {
-            if (user) {
-                window.location.href = "pages/lessons.html"; 
-            }
-        });
     </script>
 </head>
 
 <body>
 
     <main class="hero-container" id="tela-inicial">
-        <div class="hero-image">
-            <i class="fa-solid fa-graduation-cap"></i> </div>
+        <div class="hero-image-side">
+            <img src="../assets/images/logo-transparente.png" alt="Logo Mundo" style="width: 350%; max-width: 150%;">
+        </div>
 
         <div class="hero-content">
-            <h1>A maneira divertida e eficaz de aprender inglês!</h1>
-            
-            <div class="btn-group">
-                <button id="btn-iniciar" class="btn btn-primary">
-                    <i class="fa-solid fa-play"></i> 
-                    Começar
-                </button>
+            <div class="hero-card-right">
+                
+                <h1>Bem vindo!</h1>
+                
+                <div class="btn-group">
+                    <button id="btn-iniciar" class="btn btn-primary">
+                        <i class="fa-solid fa-play"></i> 
+                        Começar
+                    </button>
 
-                <button id="btn-login-home" class="btn btn-secondary">
-                    <i class="fa-solid fa-user"></i>
-                    Já tenho uma conta
-                </button>
+                    <button id="btn-login-home" class="btn btn-secondary">
+                        <i class="fa-solid fa-user"></i>
+                        Já tenho uma conta
+                    </button>
+                </div>
             </div>
         </div>
     </main>
 
     <div id="quiz-container" class="container-central" style="display: none;">
+        <h2 id="pergunta">Carregando...</h2>
+        
         <div id="pergunta-box">
-            <h2 id="pergunta">Carregando...</h2>
             <div id="opcoes"></div>
-            <button id="btn-voltar" class="btn-mini">⬅ Voltar</button>
         </div>
+        
+        <button id="btn-voltar" class="btn-mini">⬅ Voltar</button>
     </div>
 
-    <div id="conteudo-principal" class="container-central" style="display: none;">
-        <h1>Seu Plano Personalizado!</h1>
-        <div id="plano-recuperado"></div> 
-        <button id="btn-login" class="btn btn-primary">Salvar e Acessar Lições</button>
+    <div id="conteudo-principal" class="plan-wrapper" style="display: none;">
+        <h1 class="plan-title">Seu Plano de Estudo personalizado está pronto!</h1>
+        
+        <div id="plano-recuperado" class="plan-card"></div> 
+        
+        <button id="btn-login" class="btn btn-primary btn-plan-action">Salvar e Acessar Lições</button>
     </div>
 
     <script src="js/script.js"></script>
