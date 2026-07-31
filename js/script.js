@@ -31,7 +31,15 @@ const guiaPersonalizacao = {
     "🗣️ Conversa": "Foco em conversação e trocas práticas."
 };
 
-// 3. Variáveis de Controle
+// 3. Mapa de Níveis do App
+const nivelPorResposta = {
+    "Zero": "facil",
+    "Básico": "facil",
+    "Intermediário": "intermediario",
+    "Avançado": "dificil"
+};
+
+// 4. Variáveis de Controle
 let indiceAtual = 0;
 let respostasUsuario = [];
 
@@ -41,14 +49,14 @@ const conteudoPrincipal = document.getElementById('conteudo-principal');
 const btnIniciar = document.getElementById('btn-iniciar');
 const btnVoltar = document.getElementById('btn-voltar'); // Certifique-se de que este ID existe no seu HTML
 
-// 4. Iniciar Quiz
+// 5. Iniciar Quiz
 btnIniciar.addEventListener('click', () => {
     telaInicial.style.display = 'none';
     quizContainer.style.display = 'block';
     mostrarPergunta();
 });
 
-// 5. Botão Voltar
+// 6. Botão Voltar
 btnVoltar.addEventListener('click', () => {
     if (indiceAtual > 0) {
         respostasUsuario.pop(); // Remove a última resposta
@@ -57,7 +65,7 @@ btnVoltar.addEventListener('click', () => {
     }
 });
 
-// 6. Mostrar Pergunta
+// 7. Mostrar Pergunta
 function mostrarPergunta() {
     const perguntaEl = document.getElementById("pergunta");
     const opcoesEl = document.getElementById("opcoes");
@@ -77,7 +85,7 @@ function mostrarPergunta() {
     });
 }
 
-// 7. Salvar Resposta
+// 8. Salvar Resposta
 function salvarResposta(resposta) {
     respostasUsuario.push(resposta);
     indiceAtual++;
@@ -89,7 +97,7 @@ function salvarResposta(resposta) {
     }
 }
 
-// 8. Finalizar Quiz e gerar Plano
+// 9. Finalizar Quiz e gerar Plano
 function finalizarQuiz() {
     quizContainer.style.display = 'none';
     conteudoPrincipal.style.display = 'block';
@@ -122,7 +130,8 @@ function finalizarQuiz() {
         </div>
     `;
 
-    localStorage.setItem('planoFinal', plano); 
+    localStorage.setItem('planoFinal', plano);
+    localStorage.setItem('nivelUsuario', nivelPorResposta[nivel] || 'facil');
     divResultados.innerHTML = plano;
 
     const btnLogin = document.getElementById('btn-login');
@@ -132,17 +141,19 @@ function finalizarQuiz() {
     }
 }
 
-// 9. LOGICA DE LOGIN E SALVAMENTO NO FIREBASE
+// 10. LOGICA DE LOGIN E SALVAMENTO NO FIREBASE
 document.getElementById('btn-login').addEventListener('click', () => {
     window.signInWithPopup(window.auth, window.provider)
         .then(async (result) => { 
             const user = result.user;
             const planoParaSalvar = localStorage.getItem('planoFinal');
+            const nivelParaSalvar = localStorage.getItem('nivelUsuario') || 'facil';
 
             await window.setDoc(window.doc(window.db, "usuarios", user.uid), {
                 nome: user.displayName,
                 email: user.email,
                 planoestudo: planoParaSalvar,
+                nivel: nivelParaSalvar,
                 dataCriacao: new Date()
             });
 
