@@ -1,4 +1,4 @@
-const bancoQuestoes = {
+export const bancoQuestoes = {
     facil: {
       unidade1: {
         titulo: "Unidade 1: Intro",
@@ -532,10 +532,73 @@ const bancoQuestoes = {
         questoes: [
           {
             id: 1,
-            pergunta: "Look at those black clouds! It ____ rain.",
+            pergunta: "Look at those black clouds! It ________ rain.",
             opcoes: ["will", "is going to", "goes to", "shall"],
             correta: "B",
-            explicacao: "Usamos 'going to' para previsões baseadas em evidências físicas atuais."
+            explicacao: "We use 'be going to' when making predictions based on clear, present physical evidence (the black clouds)."
+          },
+          {
+            id: 2,
+            pergunta: "The phone is ringing. I ________ answer it!",
+            opcoes: ["will", "am going to", "go to", "answering"],
+            correta: "A",
+            explicacao: "We use 'will' for instant, spontaneous decisions made at the exact moment of speaking."
+          },
+          {
+            id: 3,
+            pergunta: "Next month, they ________ buy a new house. They already saved the money.",
+            opcoes: ["will", "are going to", "buying", "are will"],
+            correta: "B",
+            explicacao: "'Be going to' is used to express prior plans, intentions, or structured decisions made before speaking."
+          },
+          {
+            id: 4,
+            pergunta: "What is the negative contraction of 'will'?",
+            opcoes: ["Willn't", "Won't", "Weren't", "Don't"],
+            correta: "B",
+            explicacao: "'Won't' is the unique and correct short contraction for 'will not'."
+          },
+          {
+            id: 5,
+            pergunta: "I promise I ________ tell anyone your secret.",
+            opcoes: ["won't", "am not going to", "not will", "don't"],
+            correta: "A",
+            explicacao: "Promises and assurances are traditionally expressed using 'will' or 'won't' (will not)."
+          },
+          {
+            id: 6,
+            pergunta: "We ________ travel to Florida next week. We bought the tickets last month.",
+            opcoes: ["will", "are going to", "will be", "going to"],
+            correta: "B",
+            explicacao: "Since the tickets are already bought, this is a fixed future arrangement, requiring 'be going to'."
+          },
+          {
+            id: 7,
+            pergunta: "I think humans ________ live on Mars one day.",
+            opcoes: ["are going to", "will", "will to", "going to"],
+            correta: "B",
+            explicacao: "We use 'will' for predictions based on personal opinions, beliefs, or speculation without definitive present proof."
+          },
+          {
+            id: 8,
+            pergunta: "Don't worry, I ________ help you with those heavy bags.",
+            opcoes: ["am going to", "will", "helping", "go to"],
+            correta: "B",
+            explicacao: "'Will' is used to make immediate offers of help or voluntary assistance to someone."
+          },
+          {
+            id: 9,
+            pergunta: "Which sentence is grammatically correct?",
+            opcoes: ["She going to start college.", "She is going to start college.", "She will going to start college.", "She is go to start college."],
+            correta: "B",
+            explicacao: "The correct future structure requires Subject + verb 'to be' (is) + going to + base verb."
+          },
+          {
+            id: 10,
+            pergunta: "The train ________ leave at 9:00 PM tonight, according to the schedule.",
+            opcoes: ["is going to", "will", "leaves", "leaving"],
+            correta: "C",
+            explicacao: "We use the Simple Present tense for official scheduled events, timetables, or public transport programs in the future."
           }
         ]
       }
@@ -546,10 +609,73 @@ const bancoQuestoes = {
         questoes: [
           {
             id: 1,
-            pergunta: "If I ____ harder, I would have passed the exam last week.",
+            pergunta: "If I ________ harder, I would have passed the exam last week.",
             opcoes: ["studied", "had studied", "would study", "have studied"],
             correta: "B",
-            explicacao: "O Third Conditional usa 'If + Past Perfect' na oração condicional para falar do passado."
+            explicacao: "The Third Conditional structure requires 'If + Past Perfect (had studied)' to express a hypothetical past action."
+          },
+          {
+            id: 2,
+            pergunta: "If you hadn't missed the bus, you ________ late for the meeting right now.",
+            opcoes: ["wouldn't be", "won't be", "wouldn't have been", "aren't"],
+            correta: "A",
+            explicacao: "This is a Mixed Conditional: a counterfactual past condition (hadn't missed) having an impact on the ongoing present situation (right now)."
+          },
+          {
+            id: 3,
+            pergunta: "I wish I ________ that car last year. It has many problems.",
+            opcoes: ["bought", "had bought", "would buy", "have bought"],
+            correta: "B",
+            explicacao: "After 'I wish', we use the Past Perfect (had + participle) to express a deep regret about a past action."
+          },
+          {
+            id: 4,
+            pergunta: "________ you need any assistance, do not hesitate to contact us.",
+            opcoes: ["Should", "Had", "Were", "Would"],
+            correta: "A",
+            explicacao: "This is a formal inversion of the First Conditional. 'Should you need' replaces and means exactly the same as 'If you need'."
+          },
+          {
+            id: 5,
+            pergunta: "If they had built the bridge, the traffic ________ better today.",
+            opcoes: ["would be", "would have been", "will be", "had been"],
+            correta: "A",
+            explicacao: "Another Mixed Conditional connecting a past hypothesis (had built) to an ongoing hypothetical state in the present (today)."
+          },
+          {
+            id: 6,
+            pergunta: "If I ________ a lot of money, I would buy that luxury island.",
+            opcoes: ["win", "won", "had won", "would win"],
+            correta: "B",
+            explicacao: "The Second Conditional uses 'If + Past Simple' to discuss highly unlikely or imaginary situations in the present or future."
+          },
+          {
+            id: 7,
+            pergunta: "________ I known about the traffic, I would have taken the subway.",
+            opcoes: ["Had", "Should", "Were", "Would"],
+            correta: "A",
+            explicacao: "This is a formal inversion of the Third Conditional. 'Had I known' acts as a direct substitute for 'If I had known'."
+          },
+          {
+            id: 8,
+            pergunta: "Providing that you ________ your goals, you will get a bonus.",
+            opcoes: ["achieved", "achieve", "would achieve", "had achieved"],
+            correta: "B",
+            explicacao: "'Providing that' introduces a real, highly possible condition (First Conditional), which strictly requires the present tense."
+          },
+          {
+            id: 9,
+            pergunta: "Choose the sentence that represents a Mixed Conditional:",
+            opcoes: ["If I had studied, I would pass the test tomorrow.", "If I study, I will pass the test.", "If I studied, I would pass the test.", "If I had studied, I would have passed the test."],
+            correta: "A",
+            explicacao: "This correctly links a past action hypothesis (had studied) directly to a future/present consequence (would pass tomorrow)."
+          },
+          {
+            id: 10,
+            pergunta: "What does 'Unless' mean in: 'Unless it rains, we will have a picnic.'?",
+            opcoes: ["Se chover...", "A menos que chova...", "Porque choveu...", "Quando chover..."],
+            correta: "B",
+            explicacao: "'Unless' introduces a negative exception condition, meaning 'except if' or 'if... not'."
           }
         ]
       }
